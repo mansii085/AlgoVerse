@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AlgoPro - Problem 101</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4338ca", // Indigo
+                        "accent": "#10b981", // Emerald
+                        "background-light": "#ffffff",
+                        "background-dark": "#111827",
+                        "text-light": "#2D3748",
+                        "text-dark": "#E5E7EB",
+                        "ui-light": "#F7FAFC",
+                        "ui-dark": "#1F2937",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Poppins", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        .prose {
+             font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-body text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 border-b border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">data_object</span>
+<h2 class="text-xl font-bold tracking-tight text-text-light dark:text-text-dark font-display">AlgoPro</h2>
+</div>
+<div class="flex items-center gap-8">
+<a class="text-sm font-medium leading-normal text-text-light dark:text-text-dark hover:text-primary dark:hover:text-primary" href="#">Home</a>
+<a class="text-sm font-medium leading-normal text-text-light dark:text-text-dark hover:text-primary dark:hover:text-primary" href="#">Problem List</a>
+<a class="text-sm font-medium leading-normal text-text-light dark:text-text-dark hover:text-primary dark:hover:text-primary" href="#">Categories</a>
+<a class="text-sm font-medium leading-normal text-text-light dark:text-text-dark hover:text-primary dark:hover:text-primary" href="#">About Us</a>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+<div class="bg-background-light dark:bg-ui-dark rounded-xl shadow-soft h-fit">
+<div class="p-8 md:p-10">
+<div class="flex flex-wrap justify-between gap-3 mb-6">
+<h1 class="text-3xl font-bold leading-tight tracking-tight text-primary dark:text-primary font-display">Problem 101: Two Sum</h1>
+</div>
+<div class="flex gap-3 flex-wrap mb-8">
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-2 rounded-full bg-accent/20 px-3">
+<p class="text-accent text-sm font-medium leading-normal">Array</p>
+</div>
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-2 rounded-full bg-accent/20 px-3">
+<p class="text-accent text-sm font-medium leading-normal">Hash Table</p>
+</div>
+<div class="flex h-7 shrink-0 items-center justify-center gap-x-2 rounded-full bg-yellow-500/20 px-3">
+<p class="text-yellow-600 dark:text-yellow-400 text-sm font-medium leading-normal">Easy</p>
+</div>
+</div>
+<div class="prose prose-lg dark:prose-invert max-w-none text-text-light dark:text-text-dark">
+<p class="text-base leading-relaxed">Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.</p>
+<p class="text-base leading-relaxed">You may assume that each input would have exactly one solution, and you may not use the same element twice.</p>
+<p class="text-base leading-relaxed">You can return the answer in any order.</p>
+<h3 class="font-bold mt-6 mb-2 text-text-light dark:text-text-dark text-lg">Example 1:</h3>
+<pre class="bg-ui-light dark:bg-gray-900/50 p-4 rounded-lg text-sm"><code>Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].</code></pre>
+<h3 class="font-bold mt-6 mb-2 text-text-light dark:text-text-dark text-lg">Example 2:</h3>
+<pre class="bg-ui-light dark:bg-gray-900/50 p-4 rounded-lg text-sm"><code>Input: nums = [3,2,4], target = 6
+Output: [1,2]</code></pre>
+<h3 class="font-bold mt-6 mb-2 text-text-light dark:text-text-dark text-lg">Constraints:</h3>
+<ul class="list-disc list-inside text-base">
+<li>`2 &lt;= nums.length &lt;= 10^4`</li>
+<li>`-10^9 &lt;= nums[i] &lt;= 10^9`</li>
+<li>`-10^9 &lt;= target &lt;= 10^9`</li>
+<li>Only one valid answer exists.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="space-y-8 lg:sticky lg:top-24 h-fit">
+<div class="bg-background-light dark:bg-ui-dark rounded-xl shadow-soft">
+<div class="p-6 md:p-8">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4 font-display">Intuition</h2>
+<div class="prose prose-base dark:prose-invert max-w-none text-text-light dark:text-text-dark">
+<p class="text-base leading-relaxed">To find two numbers that sum up to a target, we can iterate through the array. For each element, we calculate the required complement. If we can quickly check if this complement exists in the array, we can solve the problem efficiently. A hash map is perfect for this, allowing for near-instant lookups.</p>
+</div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-ui-dark rounded-xl shadow-soft">
+<div class="p-6 md:p-8">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4 font-display">Approach</h2>
+<div class="prose prose-base dark:prose-invert max-w-none text-text-light dark:text-text-dark">
+<p class="text-base leading-relaxed">We'll use a hash map to store the numbers we've seen and their indices. As we iterate through the array, we check if the current number's complement (`target - num`) is already in the hash map. If it is, we've found our pair and can return their indices. If not, we add the current number and its index to the hash map for future checks.</p>
+</div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-ui-dark rounded-xl shadow-soft">
+<div class="p-6 md:p-8">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4 font-display">Images/Diagrams</h2>
+<div class="flex w-full grow bg-ui-light dark:bg-ui-dark rounded-xl border border-gray-200 dark:border-gray-700 items-center justify-center aspect-video">
+<div class="text-center text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-5xl">image</span>
+<p class="mt-2 text-sm font-medium">Visual Explanation of Hash Table Approach</p>
+<p class="text-xs">Diagram placeholder</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-ui-dark rounded-xl shadow-soft">
+<div class="p-6 md:p-8">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4 font-display">Code Block</h2>
+<div class="relative group">
+<button class="absolute top-2 right-2 p-2 rounded-md bg-ui-light dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+<pre class="bg-ui-light dark:bg-gray-900/50 p-4 rounded-lg text-sm overflow-x-auto"><code class="language-python">class Solution:
+    def twoSum(self, nums: List[int], target: int) -&gt; List[int]:
+        hash_map = {}
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in hash_map:
+                return [hash_map[complement], i]
+            hash_map[num] = i</code></pre>
+</div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-ui-dark rounded-xl shadow-soft">
+<div class="p-6 md:p-8">
+<h2 class="text-xl font-bold text-text-light dark:text-text-dark mb-4 font-display">Complexity Analysis</h2>
+<div class="prose prose-base dark:prose-invert max-w-none text-text-light dark:text-text-dark">
+<p class="text-base leading-relaxed"><strong>Time Complexity:</strong> O(n). We traverse the list containing n elements only once. Each lookup in the hash table costs O(1) on average.</p>
+<p class="text-base leading-relaxed"><strong>Space Complexity:</strong> O(n). The extra space required depends on the number of items stored in the hash table, which stores at most n elements.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
